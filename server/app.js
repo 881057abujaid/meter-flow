@@ -15,7 +15,10 @@ const app = express();
 // Database connection
 connectDB();
 
-app.use(cors());
+app.use(cors({
+    origin: process.env.CLIENT_URL || "*",
+    credentials: true
+}));
 app.use(express.json());
 app.use(morgan("dev"));
 

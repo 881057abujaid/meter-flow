@@ -203,10 +203,10 @@ const APIs = () => {
                           <span className="text-[9px] font-bold uppercase tracking-wider text-brand-cyan">Gateway:</span>
                           <div className="flex items-center gap-2 px-2 py-0.5 rounded bg-brand-cyan/5 border border-brand-cyan/20">
                             <code className="text-[10px] font-mono text-brand-cyan">
-                              {`http://localhost:5000/api/gateway/${api._id}/`}
+                              {`${(import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api").replace("/api", "")}/api/gateway/${api._id}/`}
                             </code>
                             <button 
-                              onClick={() => copyKey(`http://localhost:5000/api/gateway/${api._id}/`)}
+                              onClick={() => copyKey(`${(import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api").replace("/api", "")}/api/gateway/${api._id}/`)}
                               className="hover:text-white transition-colors"
                             >
                               <Copy size={12} />
@@ -314,11 +314,11 @@ const APIs = () => {
                     </p>
                     <div className="relative group/code">
                       <pre className="text-[10px] font-mono p-4 rounded-xl bg-black/40 border border-white/5 text-text-secondary overflow-x-auto">
-                        {`curl -X GET "http://localhost:5000/api/gateway/${api._id}/your-endpoint" \\
+                        {`curl -X GET "${(import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api").replace("/api", "")}/api/gateway/${api._id}/your-endpoint" \\
   -H "x-api-key: YOUR_API_KEY"`}
                       </pre>
                       <button 
-                        onClick={() => copyKey(`curl -X GET "http://localhost:5000/api/gateway/${api._id}/your-endpoint" -H "x-api-key: YOUR_API_KEY"`)}
+                        onClick={() => copyKey(`curl -X GET "${(import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api").replace("/api", "")}/api/gateway/${api._id}/your-endpoint" -H "x-api-key: YOUR_API_KEY"`)}
                         className="absolute top-3 right-3 p-2 rounded-lg bg-white/5 border border-white/10 opacity-0 group-hover/code:opacity-100 transition-all text-text-muted hover:text-brand-cyan"
                       >
                         <Copy size={14} />
