@@ -23,8 +23,16 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ["free", "pro"],
         default: "free"
-    }, 
-}, 
+    },
+    planExpiry: Date,
+    paymentHistory: [
+        {
+            plan: String,
+            amount: Number,
+            date: { type: Date, default: Date.now },
+            paymentId: String
+        }
+    ],}, 
 {timestamps: true}
 );
 
