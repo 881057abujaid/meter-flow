@@ -20,13 +20,13 @@ const Hero = () => {
         </div>
 
         {/* Heading */}
-        <h1 className="text-6xl md:text-8xl font-black leading-tight tracking-tighter mb-8">
+        <h1 className="text-4xl sm:text-6xl md:text-8xl font-black leading-tight tracking-tighter mb-8">
           The Best Way to <br />
           <span className="text-gradient">Track Your APIs</span>
         </h1>
 
         {/* Description */}
-        <p className="text-xl md:text-2xl text-text-secondary max-w-3xl mx-auto mb-12 font-medium leading-relaxed">
+        <p className="text-lg sm:text-xl md:text-2xl text-text-secondary max-w-3xl mx-auto mb-12 font-medium leading-relaxed">
           Simple tools to monitor your API usage and performance in real-time. No complicated setup, just clear results.
         </p>
 
@@ -48,7 +48,7 @@ const Hero = () => {
         </div>
 
         {/* Quick Stats Row */}
-        <div className="mt-28 grid grid-cols-2 lg:grid-cols-4 gap-8 w-full pt-14 border-t border-white/5">
+        <div className="mt-20 sm:mt-28 grid grid-cols-2 lg:grid-cols-4 gap-8 w-full pt-14 border-t border-white/5">
           {[
             { label: "Service Uptime", value: "99.9%", icon: ShieldCheck, color: "text-emerald-400" },
             { label: "Real-time Sync", value: "< 1ms", icon: Activity, color: "text-brand-cyan" },
@@ -56,10 +56,10 @@ const Hero = () => {
             { label: "Global Reach", value: "Active", icon: Globe, color: "text-brand-blue" }
           ].map((metric, i) => (
             <div key={i} className="flex flex-col items-center group cursor-default">
-              <div className={`w-10 h-10 flex items-center justify-center mb-4 rounded-xl bg-white/5 border border-white/10 transition-all group-hover:scale-110 ${metric.color}`}>
-                <metric.icon size={20} />
+              <div className={`w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center mb-4 rounded-xl bg-white/5 border border-white/10 transition-all group-hover:scale-110 ${metric.color}`}>
+                <metric.icon size={18} className="sm:size-[20px]" />
               </div>
-              <span className="text-3xl font-black tracking-tighter mb-1">{metric.value}</span>
+              <span className="text-2xl sm:text-3xl font-black tracking-tighter mb-1">{metric.value}</span>
               <span className="text-[9px] uppercase tracking-[0.4em] font-black text-text-disabled group-hover:text-text-muted transition-colors">
                 {metric.label}
               </span>

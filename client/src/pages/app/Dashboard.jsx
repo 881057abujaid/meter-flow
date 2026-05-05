@@ -85,10 +85,10 @@ const Dashboard = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 relative">
         <Activity className="absolute -top-12 -left-8 opacity-5 pointer-events-none text-brand-cyan" size={180} strokeWidth={0.5} />
         <div>
-          <h2 className="text-3xl font-black tracking-tight mb-2">Main <span className="text-gradient">Dashboard</span></h2>
-          <p className="text-text-muted font-medium">Track your API usage and speed in real-time.</p>
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-2">Main <span className="text-gradient">Dashboard</span></h2>
+          <p className="text-sm sm:text-base text-text-muted font-medium">Track your API usage and speed in real-time.</p>
         </div>
-        <div className="flex gap-2 p-1 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-md">
+        <div className="flex gap-2 p-1 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-md w-fit">
           {['24h', '7d', '30d'].map(t => (
             <button key={t} className={`px-4 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${t === '24h' ? 'bg-brand-cyan text-black shadow-[0_0_15px_rgba(0,242,254,0.4)]' : 'text-text-muted hover:text-text-primary'}`}>
               {t}
@@ -124,18 +124,18 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         {/* Main Traffic Chart */}
-        <div className="lg:col-span-2 glass-card p-8 flex flex-col min-h-[450px]">
-          <div className="flex items-center justify-between mb-12">
+        <div className="lg:col-span-2 glass-card p-6 sm:p-8 flex flex-col min-h-[400px] sm:min-h-[450px]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-8 sm:mb-12">
             <div>
-              <h3 className="text-xl font-bold tracking-tight mb-1">Usage History</h3>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted">How many requests you're getting</p>
+              <h3 className="text-lg sm:text-xl font-bold tracking-tight mb-1">Usage History</h3>
+              <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted">How many requests you're getting</p>
             </div>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[8px] font-black uppercase tracking-widest text-emerald-400">Live Monitoring</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-emerald-400">Live</span>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-white/[0.02] border border-white/10 flex items-center justify-center text-brand-blue animate-cyber-pulse">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.02] border border-white/10 flex items-center justify-center text-brand-blue animate-cyber-pulse">
                 <TrendingUp size={20} />
               </div>
             </div>
@@ -147,13 +147,13 @@ const Dashboard = () => {
         </div>
 
         {/* Operational Intelligence (Errors) */}
-        <div className="glass-card p-8 flex flex-col">
-          <div className="mb-10 flex justify-between items-start">
+        <div className="glass-card p-6 sm:p-8 flex flex-col">
+          <div className="mb-8 flex justify-between items-start">
             <div>
-              <h3 className="text-xl font-bold tracking-tight mb-1">Error Reports</h3>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted">Tracking mistakes and failures</p>
+              <h3 className="text-lg sm:text-xl font-bold tracking-tight mb-1">Error Reports</h3>
+              <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted">Tracking mistakes</p>
             </div>
-            <div className="px-2 py-1 rounded bg-rose-500/10 border border-rose-500/20 text-[8px] font-black text-rose-500 tracking-tighter">SECURE</div>
+            <div className="px-2 py-1 rounded bg-rose-500/10 border border-rose-500/20 text-[8px] font-black text-rose-500 tracking-tighter uppercase">Secure</div>
           </div>
 
           <div className="space-y-8 flex-1 mb-8">
@@ -182,27 +182,26 @@ const Dashboard = () => {
 
 
       {/* Network Fabric Widget */}
-      <div className="glass-card p-10 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+      <div className="glass-card p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden text-center lg:text-left">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-cyan/5 blur-[80px] -z-10 rounded-full" />
         
-        <div className="relative z-10 space-y-4 text-center lg:text-left">
+        <div className="relative z-10 space-y-4">
           <div className="flex items-center justify-center lg:justify-start gap-3">
             <div className="w-10 h-10 rounded-2xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan">
               <Globe size={22} className="animate-float" />
             </div>
-            <h3 className="text-2xl font-black tracking-tight">Global Presence</h3>
+            <h3 className="text-xl sm:text-2xl font-black tracking-tight">Global Presence</h3>
           </div>
-          <p className="text-text-secondary font-medium max-w-md leading-relaxed">
+          <p className="text-text-secondary font-medium max-w-md leading-relaxed text-sm sm:text-base">
             Your API is working on all our servers worldwide with 100% data consistency.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center gap-8 relative z-10">
+        <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 relative z-10">
           <div className="text-center lg:text-right">
-            <p className="text-4xl font-black tracking-tighter text-brand-cyan">{nodes}/{nodes}</p>
+            <p className="text-3xl sm:text-4xl font-black tracking-tighter text-brand-cyan">{nodes}/{nodes}</p>
             <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-400 mt-1">Servers Working</p>
           </div>
-
         </div>
       </div>
     </div>

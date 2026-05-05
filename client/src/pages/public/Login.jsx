@@ -65,7 +65,7 @@ const Login = () => {
         </div>
 
         {/* Login Card */}
-        <div className="glass-card p-10 relative overflow-hidden group">
+        <div className="glass-card p-6 sm:p-10 relative overflow-hidden group">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/40 to-transparent" />
           
           <form onSubmit={handleSubmit} className="space-y-6">

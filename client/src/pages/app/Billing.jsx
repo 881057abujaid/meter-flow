@@ -80,40 +80,40 @@ const Billing = () => {
 
       {/* Hero Header */}
       <div className="relative">
-        <h1 className="text-4xl font-black tracking-tight mb-2">
+        <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-2">
           Payments & <span className="text-gradient">Billing</span>
         </h1>
-        <p className="text-lg font-medium text-text-secondary">
+        <p className="text-sm sm:text-lg font-medium text-text-secondary">
           Manage your plan and see how much you've earned.
         </p>
-        <CreditCard className="absolute -top-12 -left-8 opacity-5 pointer-events-none text-brand-cyan" size={180} strokeWidth={0.5} />
+        <Layers className="absolute -top-12 -left-8 opacity-5 pointer-events-none text-brand-cyan" size={180} strokeWidth={0.5} />
       </div>
 
       {/* Subscription Console */}
-      <div className="glass-card p-10 md:p-12 relative overflow-hidden group">
+      <div className="glass-card p-6 sm:p-10 md:p-12 relative overflow-hidden group">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/40 to-transparent" />
         
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 relative z-10">
-          <div className="flex items-center gap-8">
-            <div className="w-20 h-20 rounded-3xl flex items-center justify-center bg-brand-cyan/10 border border-brand-cyan/20 text-brand-cyan shadow-inner group-hover:scale-105 transition-transform">
-              <Wallet size={36} />
+          <div className="flex items-center gap-6 sm:gap-8">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl flex items-center justify-center bg-brand-cyan/10 border border-brand-cyan/20 text-brand-cyan shadow-inner group-hover:scale-105 transition-transform shrink-0">
+              <Wallet size={32} className="sm:size-[36px]" />
             </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-muted mb-2">Your Plan</p>
+            <div className="min-w-0">
+              <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] text-text-muted mb-2">Your Plan</p>
               <div className="flex items-center gap-4 flex-wrap">
-                <h3 className="text-4xl font-black tracking-tight capitalize text-text-primary">{data?.plan}</h3>
-                <div className={`px-3 py-1 rounded-full text-[8px] font-black tracking-[0.2em] border ${data?.plan === 'pro' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-white/5 text-text-muted border-white/10'}`}>
-                  {data?.plan === 'pro' ? 'PRO PLAN' : 'FREE PLAN'}
+                <h3 className="text-2xl sm:text-4xl font-black tracking-tight capitalize text-text-primary truncate">{data?.plan}</h3>
+                <div className={`px-2.5 py-1 rounded-full text-[7px] sm:text-[8px] font-black tracking-[0.2em] border ${data?.plan === 'pro' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-white/5 text-text-muted border-white/10'}`}>
+                  {data?.plan === 'pro' ? 'PRO' : 'FREE'}
                 </div>
               </div>
             </div>
           </div>
 
           <div className="flex flex-col lg:items-end gap-6">
-            <div className="px-6 py-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-muted mb-2 text-right">Next Payment Date</p>
-              <div className="flex items-center gap-3 text-sm font-bold text-text-primary">
-                <CreditCard size={16} className="text-brand-cyan" />
+            <div className="px-5 py-3 sm:px-6 sm:py-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md w-fit">
+              <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] text-text-muted mb-2 text-left lg:text-right">Next Payment</p>
+              <div className="flex items-center gap-3 text-xs sm:text-sm font-bold text-text-primary">
+                <CreditCard size={14} className="text-brand-cyan" />
                 {invoiceLabel}
               </div>
             </div>
@@ -121,7 +121,7 @@ const Billing = () => {
             {data?.plan === 'free' && (
               <button
                 onClick={handleUpgrade}
-                className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-brand-cyan hover:text-brand-blue transition-all"
+                className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-brand-cyan hover:text-brand-blue transition-all w-fit"
               >
                 Upgrade Plan
                 <ChevronRight size={18} />
@@ -170,12 +170,12 @@ const Billing = () => {
             <Rocket size={38} className="animate-float" />
           </div>
 
-          <h2 className="text-5xl md:text-6xl font-black mb-6 tracking-tighter">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 tracking-tighter">
             Elevate to <br />
             <span className="text-gradient">Pro Plan</span>
           </h2>
 
-          <p className="mb-14 max-w-2xl mx-auto leading-relaxed text-lg font-medium text-text-secondary">
+          <p className="mb-10 sm:mb-14 max-w-2xl mx-auto leading-relaxed text-base sm:text-lg font-medium text-text-secondary">
             Get faster tracking, unlimited servers, and priority support for your infrastructure.
           </p>
 

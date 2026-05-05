@@ -98,10 +98,10 @@ const APIs = () => {
       {/* Hero Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="relative">
-          <h1 className="text-4xl font-black tracking-tight mb-2">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-2">
             Your <span className="text-gradient">APIs</span>
           </h1>
-          <p className="text-lg font-medium text-text-secondary">
+          <p className="text-sm sm:text-lg font-medium text-text-secondary">
             Add your APIs here and manage their keys.
           </p>
           <Layers className="absolute -top-12 -left-8 opacity-5 pointer-events-none text-brand-cyan" size={180} strokeWidth={0.5} />
@@ -111,17 +111,17 @@ const APIs = () => {
       </div>
 
       {/* Provisioning Console */}
-      <div className="glass-card p-10 md:p-12 relative overflow-hidden group">
+      <div className="glass-card p-6 sm:p-10 md:p-12 relative overflow-hidden group">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/40 to-transparent" />
         
         <div className="max-w-5xl relative z-10">
-          <div className="flex items-center gap-5 mb-10">
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-brand-cyan/10 border border-brand-cyan/20 text-brand-cyan shadow-inner">
+          <div className="flex items-center gap-5 mb-8 sm:mb-10">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center bg-brand-cyan/10 border border-brand-cyan/20 text-brand-cyan shadow-inner">
               <Plus size={22} />
             </div>
             <div>
-              <h3 className="text-xl font-bold tracking-tight">Add a New API</h3>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-muted mt-1">Connect your server to start tracking usage.</p>
+              <h3 className="text-lg sm:text-xl font-bold tracking-tight">Add a New API</h3>
+              <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] text-text-muted mt-1">Connect your server to start tracking usage.</p>
             </div>
           </div>
 
@@ -186,28 +186,28 @@ const APIs = () => {
                 
                 {/* Header Information */}
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-10 pb-8 border-b border-white/5">
-                  <div className="flex items-center gap-6">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 flex items-center justify-center text-brand-cyan shadow-inner group-hover:scale-105 transition-transform">
-                      <Globe size={28} className="animate-float" />
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-6">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 flex items-center justify-center text-brand-cyan shadow-inner group-hover:scale-105 transition-transform">
+                      <Globe size={24} className="animate-float" />
                     </div>
-                    <div>
-                      <h3 className="text-2xl font-black tracking-tight mb-1">{api.name}</h3>
-                      <div className="flex flex-col gap-2">
+                    <div className="min-w-0">
+                      <h3 className="text-xl sm:text-2xl font-black tracking-tight mb-2 truncate">{api.name}</h3>
+                      <div className="flex flex-col gap-3">
                         <div className="flex items-center gap-2">
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-text-muted">Target:</span>
-                          <code className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/5 text-brand-blue">
+                          <span className="text-[9px] font-bold uppercase tracking-wider text-text-muted shrink-0">Target:</span>
+                          <code className="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/5 text-brand-blue truncate">
                             {api.baseUrl}
                           </code>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-brand-cyan">Gateway:</span>
-                          <div className="flex items-center gap-2 px-2 py-0.5 rounded bg-brand-cyan/5 border border-brand-cyan/20">
-                            <code className="text-[10px] font-mono text-brand-cyan">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                          <span className="text-[9px] font-bold uppercase tracking-wider text-brand-cyan shrink-0">Gateway:</span>
+                          <div className="flex items-center gap-2 px-2 py-0.5 rounded bg-brand-cyan/5 border border-brand-cyan/20 min-w-0">
+                            <code className="text-[9px] sm:text-[10px] font-mono text-brand-cyan truncate">
                               {`${(import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api").replace("/api", "")}/api/gateway/${api._id}/`}
                             </code>
                             <button 
                               onClick={() => copyKey(`${(import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api").replace("/api", "")}/api/gateway/${api._id}/`)}
-                              className="hover:text-white transition-colors"
+                              className="hover:text-white transition-colors shrink-0"
                             >
                               <Copy size={12} />
                             </button>

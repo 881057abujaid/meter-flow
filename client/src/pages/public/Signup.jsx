@@ -80,7 +80,7 @@ const Signup = () => {
         </div>
 
         {/* Signup Card */}
-        <div className="glass-card p-10 relative overflow-hidden group">
+        <div className="glass-card p-6 sm:p-10 relative overflow-hidden group">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-indigo/40 to-transparent" />
 
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -114,7 +114,7 @@ const Signup = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted px-1">Password</label>
                 <div className="relative">
